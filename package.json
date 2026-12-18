@@ -1,0 +1,19 @@
+{
+    "name": "dynamic-island",
+    "version": "1.0.0",
+    "description": "Dynamic Island for Windows",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron ."
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "devDependencies": {
+        "electron": "^33.2.1"
+    },
+    "dependencies": {
+        "@anthropic-ai/sdk": "^1.10.0"
+    }
+}

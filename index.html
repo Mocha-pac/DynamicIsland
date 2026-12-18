@@ -1,0 +1,279 @@
+﻿<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@500;700&family=Pacifico&family=Playfair+Display:ital,wght@0,600;1,600&family=Space+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="island">
+  <div class="ear l"></div><div class="ear r"></div>
+  <div class="shell">
+    <div class="ambient"></div>
+    <div class="glow"></div>
+
+    <!-- ================= CLOSED ================= -->
+    <div id="closed" class="layer">
+      <div class="cl-left">
+        <svg class="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" class="ring-bg"/><circle cx="12" cy="12" r="9" class="ring-fg" id="pillRing"/></svg>
+        <div class="mini-eyes"><i></i><i></i></div>
+        <div class="mini-art"></div>
+      </div>
+      <div class="cl-mid"><span id="pillText"></span></div>
+      <div class="cl-right"><span id="pillTime">--:--</span><div class="wave"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="pill-prog"><i id="pillProg"></i></div>
+    </div>
+
+    <!-- ================= PEEK ================= -->
+    <div id="peek" class="layer hidden">
+      <div class="p-icon"></div>
+      <div class="p-txt"></div>
+      <div class="p-right"></div>
+    </div>
+
+    <!-- ================= OPEN ================= -->
+    <div id="open" class="layer hidden">
+      <header class="status">
+        <div class="st-left">
+          <svg viewBox="0 0 24 24" id="wifiIcon"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1" class="dot"/></svg>
+          <span class="st-date" id="stDate"></span>
+        </div>
+        <div class="st-right">
+          <span class="st-batt" id="stBatt"><span id="battText"></span><span class="batt-icon"><span class="batt-fill"></span></span></span>
+          <button class="icon-btn" id="moreBtn" title="Settings"><svg viewBox="0 0 24 24" class="fill"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+        </div>
+      </header>
+
+      <main class="views">
+        <!-- HOME -->
+        <section class="view" data-view="home">
+          <div class="clock-wrap">
+            <div class="big-clock" id="bigClock" title="Font and colour">--:--</div>
+            <div class="clock-tip">Font and colour</div>
+          </div>
+          <div class="home-np" id="homeNP">
+            <button class="hn-art" id="hnArt" title="Open Music"></button>
+            <div class="hn-side">
+              <div class="hn-clock" id="hnClock">--:--</div>
+              <div class="hn-meta"><div class="hn-title" id="hnTitle"></div><div class="hn-artist" id="hnArtist"></div></div>
+              <div class="hn-scrub" id="hnScrub"><div class="hn-fill" id="hnFill"></div></div>
+              <div class="hn-times"><span id="hnPos">0:00</span><span id="hnDur">0:00</span></div>
+              <div class="hn-ctrl">
+                <span class="hn-spacer"></span>
+                <button data-hn="prev" title="Previous song"><svg viewBox="0 0 24 24" class="fill"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+                <button data-hn="toggle" class="hn-play" title="Play / pause"><svg viewBox="0 0 24 24" class="fill" id="hnPlayIcon"><path d="M8 5v14l11-7z"/></svg></button>
+                <button data-hn="next" title="Next song"><svg viewBox="0 0 24 24" class="fill"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+                <button class="hn-like" id="hnLike" title="Like"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="cards">
+            <button class="card c-tasks" data-go="tasks">
+              <div class="c-num" id="cTasksNum">0</div><div class="c-sub" id="cTasksSub">tasks left</div>
+            </button>
+            <button class="card c-music" data-go="music">
+              <div class="c-art" id="cArt"></div>
+              <div class="c-mtxt"><div class="c-title" id="cTitle">Nothing playing</div><div class="c-sub" id="cArtist"></div></div>
+            </button>
+            <div class="card c-focus" data-go="focus">
+              <div><div class="c-num mono" id="cFocusTime">25:00</div><div class="c-sub" id="cFocusSub">Focus, ready</div></div>
+              <button class="round-play" id="cFocusBtn"><svg viewBox="0 0 24 24" class="fill"><path d="M8 5v14l11-7z"/></svg></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROBO -->
+        <section class="view" data-view="robo">
+          <div class="robo-grid">
+            <div class="robo-stage">
+              <div class="robot" id="robot">
+                <div class="antenna"><i></i></div>
+                <div class="head">
+                  <div class="face">
+                    <div class="eyes"><span class="eye"></span><span class="eye"></span></div>
+                    <div class="mouth"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  </div>
+                </div>
+                <div class="halo"></div>
+              </div>
+              <div class="robo-state" id="roboState">Say “Hey Robo”</div>
+              <div class="robo-heard" id="roboHeard"></div>
+              <button class="mic" id="micBtn" title="Talk"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+            </div>
+            <div class="robo-chat">
+              <div class="chat-log" id="chatLog"></div>
+              <form class="chat-input" id="chatForm">
+                <input id="chatText" placeholder="Message Robo…" autocomplete="off">
+                <button type="button" class="icon-btn" id="chatClear" title="New chat"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></button>
+                <button type="submit" class="send" id="chatSend"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- MUSIC -->
+        <section class="view" data-view="music">
+          <div class="music-grid">
+            <div class="player">
+              <div class="p-art" id="pArt"><button class="p-like" id="pLike" title="Like"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg></button><div class="p-art-empty"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div></div>
+              <div class="p-meta"><div class="p-title" id="pTitle">Nothing playing</div><div class="p-artist" id="pArtist">Play something in Spotify, YouTube…</div></div>
+              <div class="scrub" id="scrub"><div class="scrub-fill" id="scrubFill"><i></i></div></div>
+              <div class="times"><span id="tPos">0:00</span><span id="tDur">0:00</span></div>
+              <div class="transport">
+                <button data-cmd="prev"><svg viewBox="0 0 24 24" class="fill"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+                <button data-cmd="toggle" class="big" id="playBtn"><svg viewBox="0 0 24 24" class="fill" id="playIcon"><path d="M8 5v14l11-7z"/></svg></button>
+                <button data-cmd="next"><svg viewBox="0 0 24 24" class="fill"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+              </div>
+            </div>
+            <div class="app-box" id="appBox"></div>
+          </div>
+        </section>
+
+        <!-- FOCUS / TIMER -->
+        <section class="view" data-view="focus">
+          <div class="focus-grid">
+            <div class="dial">
+              <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" class="d-bg"/><circle cx="100" cy="100" r="88" class="d-fg" id="dialFg"/></svg>
+              <div class="dial-in"><div class="dial-time mono" id="dialTime">25:00</div><div class="dial-sub" id="dialSub">Focus</div></div>
+            </div>
+            <div class="focus-side">
+              <div class="seg" id="seg"><button data-k="focus" class="on">Focus</button><button data-k="timer">Timer</button><button data-k="stopwatch">Stopwatch</button></div>
+              <div class="chips" id="chips"></div>
+              <div class="chips adj" id="adj"><button data-adj="-60">−1m</button><button data-adj="-10">−10s</button><button data-adj="10">+10s</button><button data-adj="60">+1m</button></div>
+              <div class="f-actions"><button class="pill-btn primary" id="fStart">Start</button><button class="pill-btn" id="fReset">Reset</button></div>
+              <div class="sessions" id="sessions"></div>
+              <div class="laps" id="laps"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SHELF -->
+        <section class="view" data-view="shelf">
+          <div class="shelf" id="shelf">
+            <div class="shelf-empty"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 19h16"/></svg><div>Drop files here to keep them handy</div><small>Drag them back out into any app · double-click to open</small></div>
+            <div class="shelf-grid" id="shelfGrid"></div>
+          </div>
+        </section>
+
+        <!-- CLIPBOARD -->
+        <section class="view" data-view="clips">
+          <div class="list-head"><input class="search" id="clipSearch" placeholder="Search clipboard history…"><button class="link" id="clipClear">Clear</button></div>
+          <div class="list" id="clipList"></div>
+        </section>
+
+        <!-- TASKS -->
+        <section class="view" data-view="tasks">
+          <form class="list-head" id="taskForm"><input class="search" id="taskInput" placeholder="Add a task and press Enter…"><button type="button" class="link" id="taskClear">Clear done</button></form>
+          <div class="list" id="taskList"></div>
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="view" data-view="calendar">
+          <div class="cal-grid">
+            <div class="month">
+              <div class="m-head"><button class="icon-btn" id="mPrev"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span id="mTitle"></span><button class="icon-btn" id="mNext"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+              <div class="m-days" id="mDays"></div>
+            </div>
+            <div class="day">
+              <div class="d-title" id="dTitle"></div>
+              <div class="list" id="evList"></div>
+              <form class="ev-form" id="evForm"><input type="time" id="evTime" value="09:00"><input id="evText" placeholder="New event…"><button class="send" type="submit"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></form>
+            </div>
+          </div>
+        </section>
+
+        <!-- CLAUDE CODE -->
+        <section class="view" data-view="claude">
+          <div class="list-head"><span class="lh-title">Claude Code</span><div class="lh-right"><span class="cc-hint" id="ccHint"></span></div></div>
+          <div class="list" id="ccList"></div>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="view" data-view="notifs">
+          <div class="list-head"><span class="lh-title">Notifications</span><div class="lh-right"><label class="toggle small"><input type="checkbox" id="dndToggle"><i></i>Do Not Disturb</label><button class="link" id="nClear">Clear</button></div></div>
+          <div class="list" id="nList"></div>
+        </section>
+
+        <!-- MIRROR -->
+        <section class="view" data-view="mirror">
+          <div class="mirror"><video id="mirrorVideo" autoplay muted playsinline></video><div class="mirror-msg" id="mirrorMsg">Starting camera…</div></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="view" data-view="settings">
+          <div class="settings">
+            <div class="s-col">
+              <h4>Appearance</h4>
+              <div class="swatches" id="themeSwatches"></div>
+              <label class="s-row">See-through <input type="range" id="sOpacity" min="30" max="100"></label>
+              <label class="toggle"><input type="checkbox" id="sTint"><i></i>Glow from album art</label>
+              <label class="toggle"><input type="checkbox" id="sLyrics"><i></i>Live lyrics in the pill</label>
+              <label class="toggle"><input type="checkbox" id="sMediaPill"><i></i>Show playing videos &amp; music in the pill</label>
+              <h4>Behaviour</h4>
+              <label class="toggle"><input type="checkbox" id="sNotif"><i></i>Windows notifications</label>
+              <label class="toggle"><input type="checkbox" id="sFocusDnd"><i></i>Silence notifications in Focus</label>
+              <label class="toggle"><input type="checkbox" id="sCC"><i></i>Show Claude Code on the island</label>
+              <label class="s-row">Auto-hide <select id="sHideMode"><option value="any">When any app is open</option><option value="maximized">When an app is maximized</option><option value="fullscreen">Only in full screen</option><option value="off">Never</option></select></label>
+              <label class="toggle"><input type="checkbox" id="sSounds"><i></i>Sounds</label>
+              <label class="toggle"><input type="checkbox" id="sStartup"><i></i>Start with Windows</label>
+            </div>
+            <div class="s-col">
+              <h4>Robo</h4>
+              <label class="s-row">Name <input class="s-in" id="sName" maxlength="16"></label>
+              <label class="toggle"><input type="checkbox" id="sWake"><i></i>Listen for its name</label>
+              <label class="toggle"><input type="checkbox" id="sSpeak"><i></i>Speak replies out loud</label>
+              <label class="s-row">Voice <select id="sVoice"></select></label>
+              <h4>AI brain</h4>
+              <label class="s-row">Provider <select id="sProvider"><option value="auto">Auto</option><option value="claude">Claude</option><option value="ollama">Ollama (local)</option></select></label>
+              <label class="s-row">Claude key <input class="s-in" type="password" id="sKey" placeholder="sk-ant-…"></label>
+              <label class="s-row">Ollama model <select id="sOllama"><option value="">(first installed)</option></select></label>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- popovers -->
+      <div class="pop" id="fontPop">
+        <div class="pop-title">Font and colour</div>
+        <div class="font-grid" id="fontGrid"></div>
+        <div class="color-row" id="colorRow"></div>
+      </div>
+      <div class="pop" id="plusPop">
+        <button data-plus="task"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>New task</button>
+        <button data-plus="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>5-minute timer</button>
+        <button data-plus="focus"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Start focus</button>
+        <button data-plus="event"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>New event</button>
+        <button data-plus="robo"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 7V4M9 13h.01M15 13h.01"/></svg>Ask Robo</button>
+      </div>
+      <div class="pop" id="volPop">
+        <div class="qs-tiles">
+          <div class="qs-tile" id="qsWifi" data-radio="wifi">
+            <button class="qs-main" title="Turn Wi-Fi on or off"><span class="qs-ic"><svg viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5.5 12.5a10 10 0 0 1 13 0"/><path d="M9 16.2a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg></span>
+              <span class="qs-txt"><b>Wi-Fi</b><small id="qsWifiSub">…</small></span></button>
+            <button class="qs-more" data-list="wifi" title="Networks"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+          <div class="qs-tile" id="qsBt" data-radio="bt">
+            <button class="qs-main" title="Turn Bluetooth on or off"><span class="qs-ic"><svg viewBox="0 0 24 24"><path d="m7 7 10 10-5 4V3l5 4L7 17"/></svg></span>
+              <span class="qs-txt"><b>Bluetooth</b><small id="qsBtSub">…</small></span></button>
+            <button class="qs-more" data-list="bt" title="Devices"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <div class="qs-list" id="qsList"></div>
+        <label class="slider"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg><input type="range" id="vol" min="0" max="100"><span id="volVal"></span></label>
+        <label class="slider" id="brightRow"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg><input type="range" id="bright" min="0" max="100"><span id="brightVal"></span></label>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <nav class="dock">
+        <button class="dock-btn plus" id="plusBtn" title="Quick add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="dock-tabs" id="dockTabs"></div>
+        <button class="dock-btn" id="volBtn" title="Wi-Fi, Bluetooth, volume & brightness"><svg viewBox="0 0 24 24" id="volIcon"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button>
+      </nav>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
